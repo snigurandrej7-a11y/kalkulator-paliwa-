@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Paliwa</title>
+    <style>
+        body { font-family: sans-serif; background: #f0f2f5; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; }
+        h2 { color: #e53935; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        button { width: 100%; padding: 15px; background: #e53935; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; }
+        .res { margin-top: 20px; padding: 15px; background: #ffebee; border-radius: 8px; display: none; color: #b71c1c; text-align: left; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>⛽ Kalkulator Paliwa</h2>
+        <input type="number" id="dist" placeholder="Dystans (km)">
+        <input type="number" id="cons" placeholder="Spalanie (l/100km)">
+        <input type="number" id="price" placeholder="Cena za litr (PLN)">
+        <button onclick="calc()">Oblicz koszt</button>
+        <div id="out" class="res"></div>
+        <div style="margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px;">
+            <p style="font-size: 10px; color: #999;">REKLAMA</p>
+            </div>
+    </div>
+    <script>
+        function calc() {
+            const d = document.getElementById('dist').value;
+            const c = document.getElementById('cons').value;
+            const p = document.getElementById('price').value;
+            if(d && c && p) {
+                const total = ((d * c / 100) * p).toFixed(2);
+                document.getElementById('out').innerHTML = "Koszt podróży: <strong>" + total + " PLN</strong>";
+                document.getElementById('out').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
